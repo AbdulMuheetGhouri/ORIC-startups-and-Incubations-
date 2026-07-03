@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - ORIC MUET Startup Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #F4F6F8;
+      color: #1a1a2e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    /* Portal Logo Decoration Header Box */
+    .portal-brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .portal-brand-header img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(10, 31, 92, 0.05);
+    }
+
+    .portal-brand-header .title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0A1F5C;
+      letter-spacing: 0.01em;
+    }
+
+    .portal-brand-header .subtitle {
+      font-size: 13px;
+      color: #5a6072;
+      margin-top: 4px;
+    }
+
+    /* Form Container Housing Card */
+    .card {
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(10, 31, 92, 0.06), 0 1px 3px rgba(10, 31, 92, 0.04);
+      padding: 2.25rem 2rem;
+      border: 1px solid #E4E8EE;
+    }
+
+    .card h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0A1F5C;
+      margin-bottom: 1.75rem;
+      text-align: center;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #0A1F5C;
+    }
+
+    /* Structured Form Input Fields Framework Row */
+    .form-group {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5a6072;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #D7DCE5;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #1a1a2e;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: #0A1F5C;
+      box-shadow: 0 0 0 3px rgba(10,31,92,0.08);
+    }
+
+    /* Primary Authentication Access Trigger Action Button */
+    .btn-login {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: #0A1F5C;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      margin-top: 0.5rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-login:hover {
+      background: #132c75;
+    }
+
+    .btn-login:active {
+      transform: scale(0.98);
+    }
+
+    .form-footer-hint {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 13px;
+      color: #5a6072;
+    }
+
+    .form-footer-hint a {
+      color: #0A1F5C;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .form-footer-hint a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    
+    
+    <div class="portal-brand-header">
+      <img src="/images/ORIC.png" alt="ORIC MUET Logo" onerror="this.style.display='none'">
+      <div class="title">ORIC MUET Portal</div>
+      <div class="subtitle">Innovation & Entrepreneurship Ecosystem</div>
+    </div>
+
+    <!-- Main Authentication Form Card -->
+    <div class="card">
+      <h1>Account Login</h1>
+
+      <form action="/login" method="post">
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your registered email" name="email" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" name="password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn-login">Login to Portal</button>
+      </form>
+
+      <!-- Bottom Navigation Option Route Hint -->
+      <div class="form-footer-hint">
+        Don't have an account? <a href="/">Register here</a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

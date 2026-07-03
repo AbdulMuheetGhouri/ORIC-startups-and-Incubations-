@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  
+  <style>
+  * { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #F4F6F8;
+    color: #1a1a2e;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ========================================================
+     PREMIUM NAVY SIDEBAR PANEL
+     ======================================================== */
+  .sidebar {
+    width: 260px;
+    background: #0A1F5C;
+    color: #ffffff;
+    padding: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 2px 0 10px rgba(10, 31, 92, 0.1);
+  }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 1.25rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 0.75rem;
+  }
+
+  .sidebar-header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: #ffffff;
+    object-fit: contain;
+    padding: 3px;
+  }
+
+  .sidebar-header .title { 
+    font-weight: 700; 
+    font-size: 15px; 
+    letter-spacing: 0.02em;
+    color: #ffffff;
+  }
+  
+  .sidebar-header .subtitle { 
+    font-size: 11px; 
+    color: #D7DCE5; 
+    opacity: 0.8;
+  }
+
+  .nav-section { 
+    padding: 0 0.75rem; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 3px; 
+  }
+
+  .nav-label {
+    font-size: 11px;
+    color: #9aa0ab;
+    padding: 16px 10px 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    color: #E4E8EE;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .nav-item.active { 
+    background: #ffffff; 
+    color: #0A1F5C; 
+    font-weight: 700; 
+    box-shadow: 0 4px 12px rgba(10, 31, 92, 0.15);
+  }
+
+  /* Form wrapper decoration at side base */
+  .sidebar form {
+    padding: 1rem 0.75rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: auto;
+  }
+
+  .sidebar form button {
+    width: 100%;
+    padding: 10px;
+    background: rgba(179, 38, 30, 0.15);
+    color: #f8a59e;
+    border: 1px solid rgba(179, 38, 30, 0.2);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .sidebar form button:hover {
+    background: #B3261E;
+    color: #ffffff;
+  }
+
+  /* ========================================================
+     MAIN CONTAINER & HEADER VIEWPORT
+     ======================================================== */
+  .main { 
+    flex: 1; 
+    padding: 2.5rem; 
+    overflow-y: auto;
+  }
+
+  .breadcrumb { 
+    font-size: 13px; 
+    color: #5a6072; 
+    margin-bottom: 0.5rem; 
+  }
+  
+  .breadcrumb strong { 
+    color: #0A1F5C; 
+  }
+
+  .welcome { 
+    font-size: 24px; 
+    font-weight: 700; 
+    color: #0A1F5C; 
+    margin-bottom: 0.25rem;
+  }
+
+  .role {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: #E3ECFB;
+    color: #0A1F5C;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 2rem;
+  }
+
+  .section-title { 
+    font-size: 16px; 
+    font-weight: 700; 
+    color: #0A1F5C; 
+    margin-bottom: 1rem; 
+    margin-top: 1.5rem;
+  }
+
+  /* ========================================================
+     STATUS NOTIFICATION BANNER
+     ======================================================== */
+  .status-banner {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(10,31,92,0.08);
+    border: 1px solid #E4E8EE;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .app-title { 
+    font-weight: 700; 
+    color: #0A1F5C;
+    font-size: 16px;
+  }
+  
+  .app-meta { 
+    font-size: 13px; 
+    color: #5a6072; 
+    margin-top: 4px; 
+  }
+
+  .status-badge {
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  
+  /* Color matrices synced with feedback rules */
+  .status-pending { background: #FFF1D6; color: #8A5A00; }
+  .status-approved, .status-accepted, .status-active { background: #E3F6EC; color: #1D9E75; }
+  .status-rejected { background: #FBE3E3; color: #B3261E; }
+
+  .main > p {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid #E4E8EE;
+    font-size: 14px;
+    color: #5a6072;
+    margin-bottom: 1.5rem;
+  }
+
+  .main > p a {
+    color: #0A1F5C;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  /* ========================================================
+     STATISTICAL ANALYTICS METRICS GRID
+     ======================================================== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #E4E8EE;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(10,31,92,0.04);
+    transition: transform 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .stat-icon {
+    width: 8px;
+    height: 8px;
+    background: #0A1F5C;
+    border-radius: 50%;
+    margin-bottom: 12px;
+  }
+
+  .stat-number { 
+    font-size: 28px; 
+    font-weight: 700; 
+    color: #0A1F5C;
+  }
+  
+  .stat-label { 
+    font-size: 13px; 
+    color: #5a6072; 
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* ========================================================
+     INVESTOR CONNECTIONS PLACARDS
+     ======================================================== */
+  .investor-request-card {
+    background: #ffffff;
+    border: 1px solid #E4E8EE;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(10,31,92,0.03);
+  }
+
+  .investor-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: #0A1F5C;
+  }
+
+  .request-meta {
+    font-size: 13px;
+    color: #5a6072;
+    margin-top: 4px;
+  }
+  
+  .request-meta strong {
+    color: #1a1a2e;
+  }
+
+  .request-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-accept,
+  .btn-reject {
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-accept {
+    background: #0A1F5C;
+    color: #ffffff;
+  }
+  
+  .btn-accept:hover { 
+    background: #132c75; 
+  }
+
+  .btn-reject {
+    background: #FAFBFC;
+    border: 1px solid #D7DCE5;
+    color: #B3261E;
+  }
+  
+  .btn-reject:hover { 
+    background: #FBE3E3; 
+  }
+  
+  .btn-accept:active, .btn-reject:active {
+    transform: scale(0.97);
+  }
+
+  /* ========================================================
+     QUICK ACTIONS TILES SYSTEM GRID
+     ======================================================== */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .quick-card {
+    background: #ffffff;
+    border: 1px solid #E4E8EE;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: #1a1a2e;
+    display: block;
+    box-shadow: 0 1px 3px rgba(10,31,92,0.04);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+
+  .quick-card:hover {
+    border-color: #0A1F5C;
+    box-shadow: 0 4px 14px rgba(10, 31, 92, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .quick-icon {
+    width: 6px;
+    height: 16px;
+    background: #0A1F5C;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  .quick-title { 
+    font-weight: 700; 
+    font-size: 16px; 
+    margin-bottom: 6px; 
+    color: #0A1F5C;
+  }
+  
+  .quick-desc { 
+    font-size: 13px; 
+    color: #5a6072; 
+    line-height: 1.5; 
+  }
+
+  /* Empty state fallback display box panels */
+  .empty-state {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px dashed #D7DCE5;
+    margin-bottom: 1rem;
+  }
+
+  .empty-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0A1F5C;
+    margin-bottom: 4px;
+  }
+
+  .empty-sub {
+    font-size: 13px;
+    color: #9aa0ab;
+  }
+</style>
+
+
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <img src="/images/ORIC.png" alt="ORIC MUET Logo">
+      <div>
+        <div class="title">Startup Portal</div>
+        <div class="subtitle">ORIC MUET</div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <a href="/dashboard" class="nav-item active">Dashboard</a>
+
+      <div class="nav-label">My Startup</div>
+      <a href="/startupregister" class="nav-item">Startup Registration</a>
+      <a href="/myapplications" class="nav-item">Incubation Applications</a>
+      <a href="/mentorship" class="nav-item">Mentorship</a>
+      <a href="/investorconnections" class="nav-item">Investor Connections</a>
+
+      <div class="nav-label">Support</div>
+      <a href="/resources" class="nav-item">Resources</a>
+      <a href="/feedback" class="nav-item">Feedback</a>
+    </div>
+    <form action="/logout" method="post">
+      <button>Logout</button>
+    </form>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="breadcrumb">ORIC &nbsp;&gt;&nbsp; <strong>Dashboard</strong></div>
+    <div class="welcome">Welcome back, <%= user.fullName %></div>
+    <h3 class="role"> <%= user.role %> </h3>
+
+    
+
+      <!-- Dynamic note: this banner should show the user's most recent application. -->
+      <% if (latestStartup) { %>
+        <div class="status-banner">
+          <div>
+            <div class="app-title"><%= latestStartup.title %></div>
+            <div class="app-meta">Submitted <%= latestStartup.createdAt.toDateString() %> &middot; <%= latestStartup.level %></div>
+          </div>
+          <span class="status-badge status-<%= latestStartup.status %>"><%= latestStartup.status %></span>
+        </div>
+      <% } else { %>
+        <p>You haven't submitted a startup yet. <a href="/startupregister">Apply now</a>.</p>
+      <% } %>
+    
+
+
+    <!-- Stat cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"></div>
+        <div class="stat-number"><%=totalApplications%></div>
+        <div class="stat-label">Total applications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"></div>
+        <div class="stat-number"> <%= totalrequests %> </div>
+        <div class="stat-label">Investor requests</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"></div>
+        <div class="stat-number">0</div>
+        <div class="stat-label">Mentorship sessions</div>
+      </div>
+    </div>
+
+      <!-- 👇 YAHAN naya section add karna hai -->
+    <div class="section-title">Recent investor activity</div>
+
+    <% if (recentInvestorRequests.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-title">No investor requests yet.</div>
+        <div class="empty-sub">Once your approved startup gets noticed, requests will show up here.</div>
+      </div>
+    <% } else { %>
+      <% recentInvestorRequests.forEach(request => { %>
+  <div class="investor-request-card">
+    <div>
+      <div class="investor-name"><%= request.investor.companyName %></div>
+      <div class="request-meta">
+        Interested in <strong><%= request.startup.title %></strong> &middot;
+        <%= request.createdAt.toDateString() %>
+      </div>
+    </div>
+
+    <% if (request.connectionStatus === "pending") { %>
+      <div class="request-actions">
+        <form action="/connectionrequest/<%= request._id %>/accept" method="POST">
+          <button type="submit" class="btn-accept">Accept</button>
+        </form>
+        <form action="/connectionrequest/<%= request._id %>/reject" method="POST">
+          <button type="submit" class="btn-reject">Reject</button>
+        </form>
+      </div>
+    <% } else { %>
+      <span class="status-badge status-<%= request.connectionStatus %>">
+        <%= request.connectionStatus %>
+      </span>
+    <% } %>
+  </div>
+<% }) %>
+    <% } %>
+
+
+    <!-- Quick access -->
+    <div class="section-title">Quick access</div>
+    <div class="quick-grid">
+      <a href="/startupregister" class="quick-card">
+        <div class="quick-icon"></div>
+        <div class="quick-title">Register a new startup</div>
+        <div class="quick-desc">Submit your startup application for ORIC review.</div>
+      </a>
+      <a href="/resources" class="quick-card">
+        <div class="quick-icon"></div>
+        <div class="quick-title">Download templates</div>
+        <div class="quick-desc">Pitch deck, business model, and legal document templates.</div>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
